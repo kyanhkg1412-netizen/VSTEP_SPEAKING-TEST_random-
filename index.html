@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VSTEP SPEAKING TEST</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+<style>
+:root{
+  --pink-50:#fff6fa; --pink-100:#ffe8f1; --pink-200:#ffd0e2; --pink-300:#ffadd0;
+  --pink-400:#ff7fb3; --pink-500:#f85b9d; --pink-600:#df3f83; --ink:#5d3d4d;
+  --muted:#8b6d7c; --white:#fff; --shadow:0 18px 45px rgba(218,80,139,.18);
+  --radius:28px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; color:var(--ink);
+  font-family:Inter, ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(255,255,255,.9) 0 6%, transparent 7%),
+    radial-gradient(circle at 85% 20%, rgba(255,255,255,.7) 0 4%, transparent 5%),
+    linear-gradient(135deg,#fff6fa 0%,#ffe4f0 48%,#f9d9ff 100%);
+  overflow-x:hidden;
+}
+body:before,body:after{
+  content:"";position:fixed;border-radius:50%;filter:blur(2px);z-index:-1;
+}
+body:before{width:300px;height:300px;background:#ffc7dc66;left:-90px;bottom:-80px}
+body:after{width:260px;height:260px;background:#eac9ff77;right:-80px;top:-60px}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.page{display:none;min-height:100vh;padding:28px}
+.page.active{display:flex;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+#welcome{align-items:center;justify-content:center}
+.hero{
+  width:min(760px,100%); background:rgba(255,255,255,.78); backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,.9); border-radius:38px; padding:54px 42px;
+  text-align:center; box-shadow:var(--shadow); position:relative; overflow:hidden;
+}
+.hero:before{content:"✦";position:absolute;font-size:100px;color:#ffd3e5;left:-5px;top:-25px;transform:rotate(-18deg)}
+.hero:after{content:"♡";position:absolute;font-size:120px;color:#efd4ff;right:-4px;bottom:-40px;transform:rotate(15deg)}
+.logo{display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border-radius:999px;background:var(--pink-100);color:var(--pink-600);font-weight:800;letter-spacing:.05em}
+.mascot{font-size:76px;filter:drop-shadow(0 9px 10px rgba(207,73,132,.2));margin:14px 0 4px}
+h1{margin:0;font-size:clamp(36px,7vw,66px);line-height:1;color:#c83f7d;letter-spacing:-.04em}
+.subtitle{font-size:17px;color:var(--muted);margin:15px auto 24px;max-width:550px}
+.quote-box{
+  min-height:80px;margin:22px auto 30px;max-width:580px;padding:18px 22px;border-radius:22px;
+  background:linear-gradient(135deg,#fff,#fff4f8);border:1px dashed var(--pink-300);
+  display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700;color:#a84672;
+}
+.cursor{display:inline-block;width:2px;height:1.1em;background:#d94f8b;margin-left:4px;vertical-align:-2px;animation:blink .8s infinite}
+@keyframes blink{50%{opacity:0}}
+.primary,.secondary,.ghost,.danger{
+  border:0;border-radius:16px;padding:13px 20px;font-weight:800;transition:.2s ease;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+}
+.primary{background:linear-gradient(135deg,var(--pink-500),#df6db9);color:white;box-shadow:0 10px 25px rgba(224,63,131,.28)}
+.primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(224,63,131,.34)}
+.secondary{background:#fff;color:var(--pink-600);border:1px solid var(--pink-200)}
+.secondary:hover,.ghost:hover{background:var(--pink-50);transform:translateY(-1px)}
+.ghost{background:transparent;color:var(--muted);border:1px solid #ead9e1}
+.danger{background:#fff0f3;color:#c84363;border:1px solid #ffd2dc}
+.large{padding:16px 30px;font-size:18px}
+.shell{width:min(1320px,100%);margin:auto}
+.topbar{
+ display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-icon{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#ff86b7,#e887d4);display:grid;place-items:center;font-size:25px;color:#fff;box-shadow:0 8px 20px #e05a9633}
+.brand h2{margin:0;color:#b63e73;font-size:24px}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.card{
+ background:rgba(255,255,255,.86);border:1px solid rgba(255,255,255,.95);box-shadow:var(--shadow);
+ border-radius:var(--radius);padding:24px;
+}
+.section-title{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:18px}
+.section-title h3{margin:0;font-size:24px;color:#a8386a}
+.section-title p{margin:5px 0 0;color:var(--muted)}
+.input-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.input-card{position:relative;border:1px solid #f2d8e4;background:#fffafd;border-radius:24px;padding:18px}
+.badge{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:7px 11px;background:var(--pink-100);font-size:12px;font-weight:900;color:var(--pink-600);text-transform:uppercase;letter-spacing:.05em}
+.input-card h4{margin:12px 0 5px;font-size:19px}
+.input-card small{color:var(--muted);display:block;min-height:38px}
+textarea{
+ width:100%;height:290px;resize:vertical;border:1.5px solid #efd4e0;border-radius:17px;
+ background:white;padding:14px;margin-top:14px;color:var(--ink);line-height:1.45;outline:none;
+}
+textarea:focus{border-color:var(--pink-400);box-shadow:0 0 0 4px #ffb7d52b}
+.upload-row{display:flex;gap:8px;margin-top:10px;align-items:center}
+.file-label{
+ flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:10px 12px;border-radius:13px;
+ background:#fff;border:1px dashed var(--pink-300);color:#a64b76;font-size:13px;font-weight:700;text-align:center;cursor:pointer
+}
+.file-label input{display:none}
+.clear-mini{border:0;background:#f8edf2;color:#a26b82;border-radius:12px;padding:10px 12px}
+
+.bank-count{
+  margin-top:10px;padding:9px 12px;border-radius:13px;background:#fff;
+  border:1px solid #f1d9e4;color:#8c6175;font-size:13px;font-weight:800;
+}
+.bank-count.ok{background:#fff4f9;color:#bd477b;border-color:#ffc9df}
+.bank-count.error{background:#fff3f3;color:#c34c62;border-color:#ffd0d8}
+
+.help{margin-top:16px;padding:14px 16px;border-radius:17px;background:#fff7fb;color:#7c6170;font-size:13px;line-height:1.5;border:1px solid #f4dce7}
+.controls{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-top:20px}
+.left-controls,.right-controls{display:flex;flex-wrap:wrap;gap:10px}
+.switch{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #efd7e1;padding:10px 13px;border-radius:15px;color:#795d6b;font-weight:700}
+.switch input{accent-color:var(--pink-500);width:18px;height:18px}
+#resultPage{align-items:flex-start}
+.result-wrap{width:min(1180px,100%);margin:auto}
+.result-header{text-align:center;margin:5px 0 22px}
+.result-header .sparkle{font-size:42px}
+.result-header h2{margin:3px 0;color:#b63872;font-size:35px}
+.result-grid{display:grid;gap:17px}
+.part1-topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.part1-topic-box{background:#fff8fb;border:1px solid #f3d9e5;border-radius:22px;padding:23px}
+.part1-topic-box .topic-name{margin-top:0}
+@media(max-width:700px){.part1-topic-grid{grid-template-columns:1fr}}
+.result-card{background:rgba(255,255,255,.94);border-radius:28px;padding:30px;border:1px solid #fff;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.result-card:after{content:"";position:absolute;width:110px;height:110px;border-radius:50%;right:-42px;top:-45px;background:#ffd6e6aa}
+.result-label{display:flex;align-items:center;gap:10px;color:#c4477e;font-weight:900;text-transform:uppercase;font-size:17px;letter-spacing:.07em}
+.topic-name{margin:10px 0 16px;font-size:30px;line-height:1.2;color:#6b4154}
+.question-list{margin:0;padding-left:30px;font-size:22px;line-height:1.72;font-weight:600}
+.question-list li+li{margin-top:12px}
+.situation{font-size:22px;font-weight:600;line-height:1.72;background:#fff5f9;border-left:5px solid var(--pink-400);padding:14px 16px;border-radius:0 15px 15px 0}
+.result-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:22px}
+.toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);opacity:0;background:#6d4558;color:white;padding:12px 18px;border-radius:14px;box-shadow:0 10px 30px #0002;transition:.25s;z-index:20}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.input-grid{grid-template-columns:1fr}.input-card small{min-height:auto}.topbar{align-items:flex-start}.page{padding:16px}.hero{padding:38px 22px}.result-card{padding:22px}.topic-name{font-size:26px}.question-list,.situation{font-size:19px}}
+@media print{
+ body{background:white}.topbar,.result-actions{display:none!important}.page{padding:0}.result-card{box-shadow:none;border:1px solid #ddd;break-inside:avoid}.result-header{margin-top:0}
+}
+</style>
+</head>
+<body>
+
+<section id="welcome" class="page active">
+  <div class="hero">
+    <div class="logo">🎀 SPEAK WITH CONFIDENCE</div>
+    <div class="mascot">🦉</div>
+    <h1>VSTEP<br>SPEAKING TEST</h1>
+    <p class="subtitle">Build a complete randomized speaking test from your own question banks.</p>
+    <div class="quote-box">“<span id="typedQuote"></span><span class="cursor"></span>”</div>
+    <button class="primary large" onclick="goTo('setupPage')">Get Started <span>→</span></button>
+  </div>
+</section>
+
+<section id="setupPage" class="page">
+  <div class="shell">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-icon">🎤</div>
+        <div><h2>Question Bank Studio</h2><p>Add, upload, and shuffle your speaking questions.</p></div>
+      </div>
+      <button class="ghost" onclick="goTo('welcome')">← Back</button>
+    </div>
+
+    <div class="card">
+      <div class="section-title">
+        <div><h3>Create your test bank ✨</h3><p>Paste or upload your question sets. Accepted headings include “Travelling”, “Set 1: Travelling”, and “Let’s talk about Travelling.”</p></div>
+      </div>
+
+      <div class="input-grid">
+        <article class="input-card">
+          <span class="badge">🌸 Part 1</span>
+          <h4>Social Interaction</h4>
+          <small>Add at least two topic sets. Each topic can contain about 4–5 short questions.</small>
+          <textarea id="part1Input" placeholder="TRAVELLING&#10;Do you like travelling?&#10;Where do you usually go?&#10;Who do you travel with?"></textarea>
+          <div class="upload-row">
+            <label class="file-label">📁 Upload file<input type="file" accept=".txt,.csv,.json,.docx" onchange="handleFile(event,'part1Input')"></label>
+            <button class="clear-mini" onclick="clearBox('part1Input')">Clear</button>
+          </div>
+          <div class="bank-count" id="part1Count">0 topic detected</div>
+        </article>
+
+        <article class="input-card">
+          <span class="badge">💗 Part 2</span>
+          <h4>Solution Discussion</h4>
+          <small>Add one or more situations under each topic.</small>
+          <textarea id="part2Input" placeholder="TRAVELLING&#10;You are planning a short holiday... Which is best?"></textarea>
+          <div class="upload-row">
+            <label class="file-label">📁 Upload file<input type="file" accept=".txt,.csv,.json,.docx" onchange="handleFile(event,'part2Input')"></label>
+            <button class="clear-mini" onclick="clearBox('part2Input')">Clear</button>
+          </div>
+          <div class="bank-count" id="part2Count">0 topic detected</div>
+        </article>
+
+        <article class="input-card">
+          <span class="badge">🎀 Part 3</span>
+          <h4>Further Questions</h4>
+          <small>Add broader discussion questions under each topic.</small>
+          <textarea id="part3Input" placeholder="TRAVELLING&#10;What are the benefits of travelling?&#10;Is international travel always better?"></textarea>
+          <div class="upload-row">
+            <label class="file-label">📁 Upload file<input type="file" accept=".txt,.csv,.json,.docx" onchange="handleFile(event,'part3Input')"></label>
+            <button class="clear-mini" onclick="clearBox('part3Input')">Clear</button>
+          </div>
+          <div class="bank-count" id="part3Count">0 topic detected</div>
+        </article>
+      </div>
+
+      <div class="help">
+        <b>Recommended format:</b> Topic title on the first line, followed by questions. Leave one blank line before the next topic.
+        Supported uploads: TXT, CSV, JSON and DOCX. DOCX upload needs an internet connection the first time to load the document reader.
+      </div>
+
+      <div class="controls">
+        <div class="left-controls">
+          <button class="secondary" onclick="loadSample()">↻ Load sample bank</button>
+        </div>
+        <div class="right-controls">
+          <button class="danger" onclick="resetAll()">Reset</button>
+          <button class="primary" onclick="shuffleTest()">🎤 Let’s test</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="resultPage" class="page">
+  <div class="result-wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-icon">✨</div>
+        <div><h2>Your VSTEP Speaking Test</h2><p>Two Part 1 topics, one Part 2 topic, and one Part 3 topic.</p></div>
+      </div>
+      <button class="ghost" onclick="goTo('setupPage')">← Quay lại</button>
+    </div>
+
+    <div class="result-header"><div class="sparkle">🌷</div><h2>You've got this!</h2></div>
+
+    <div class="result-grid">
+      <article class="result-card">
+        <div class="result-label">🌸 Part 1 · Social Interaction · 2 Topics</div>
+        <div class="part1-topic-grid">
+          <section class="part1-topic-box">
+            <h3 class="topic-name" id="r1TopicA"></h3>
+            <ol class="question-list" id="r1QuestionsA"></ol>
+          </section>
+          <section class="part1-topic-box">
+            <h3 class="topic-name" id="r1TopicB"></h3>
+            <ol class="question-list" id="r1QuestionsB"></ol>
+          </section>
+        </div>
+      </article>
+
+      <article class="result-card">
+        <div class="result-label">💗 Part 2 · Solution Discussion</div>
+        <h3 class="topic-name" id="r2Topic"></h3>
+        <div class="situation" id="r2Questions"></div>
+      </article>
+
+      <article class="result-card">
+        <div class="result-label">🎀 Part 3 · Further Questions</div>
+        <h3 class="topic-name" id="r3Topic"></h3>
+        <ol class="question-list" id="r3Questions"></ol>
+      </article>
+    </div>
+
+    <div class="result-actions">
+      <button class="ghost" onclick="goTo('setupPage')">← Quay lại</button>
+      <button class="danger" onclick="resetAll()">Reset</button>
+      <button class="primary" onclick="shuffleTest()">🔀 Change Đề</button>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SAMPLE = {
+  part1: "Travelling\nDo you like travelling?\nWhat is your favorite place to visit?\nWho do you usually travel with?\n\nAnimals\nDo you like animals?\nWhat is your favorite animal?\nHave you ever had a pet?\n\nTrends\nDo you like following new trends?\nWhat is popular with young people now?\nWhat kinds of clothes do you usually wear?\n\nTechnology\nDo you use a smartphone every day?\nWhat device do you use most often?\nHow does technology help you study?\n\nGames\nDo you like playing mobile games?\nWhat was your favorite game when you were a child?\nWhat are the benefits and drawbacks of playing video games?\n\nFamily\nHow many people are there in your family? What do they do?\nWho are you closest to in your family?\nWhat do you often do with your family?\n\nColours\nWhat is your favorite color? Why?\nWhat color do you often wear?\nDo you like bright colors or dark colors?\n\nHealth\nDo you think you have a healthy lifestyle?\nWhat do you usually do to stay healthy?\nHow often do you exercise?\n\nEnvironment\nDo you care about the environment?\nIs your neighborhood clean?\nWhat do you do to protect the environment?\n\nDiy\nDo you like making things by yourself?\nHave you ever made a gift for someone?\nWhat simple things can you make at home?\n\nManners\nDo you think you have good manners?\nWhat polite words do you often use?\nWhat manners are important when eating with other people?\n\nCleanliness\nAre you a tidy person?\nHow often do you clean your room?\nWhy is it important to keep your home clean?\n\nStress\nDo you often feel stressed?\nWhat usually makes you feel stressed?\nWhat do you do to relax?\n\nWork-Life Balance\nDo you have enough free time?\nWhat do you usually do after work or school?\nIs it difficult for you to balance work or study with your personal life?\n\nFestivals\nWhat is your favorite festival?\nHow do people celebrate this festival in your country?\nWhat did you do during the last festival you celebrated?",
+  part2: "Travelling\nSituation: You are planning a short holiday. You can visit a beach, a mountain town, or a historical city. Which is best for you?\n\nAnimals\nSituation: You want a pet. You can choose a cat, a dog, or a hamster. Which is best for you?\n\nTrends\nSituation: You want to update your personal style. You can buy fashionable clothes, follow social-media trends, or create your own style. Which is best?\n\nTechnology\nSituation: You need a study device. You can buy a laptop, a tablet, or a smartphone. Which is best for you?\n\nGames\nSituation: You want to play with friends. You can play outdoor games, board games, or online video games. Which is best?\n\nFamily\nSituation: Your family wants to spend time together. You can eat at home, take a short trip, or have a game night. Which is best?\n\nColours\nSituation: You want to paint your bedroom blue, yellow, or light green. Which color is best?\n\nHealth\nSituation: You want to improve your health. You can exercise regularly, eat more healthily, or join a supervised programme. Which is best?\n\nEnvironment\nSituation: Your community wants to protect the environment. It can plant more trees, reduce plastic use, or organize regular clean-up days. Which option is best?\n\nDiy\nSituation: You want to decorate your room. You can make decorations, buy them, or reuse old items. Which is best?\n\nManners\nSituation: You are visiting someone’s home for the first time. You can bring fruit, flowers, or a local gift. Which is best?\n\nCleanliness\nSituation: Your school wants to keep the classrooms cleaner. It can ask students to clean after each lesson, hire more cleaners, or organize a weekly cleaning day. Which option is best?\n\nStress\nSituation: You feel stressed after a busy week. You can rest at home, meet friends, or exercise outdoors. Which is best?\n\nWork-Life Balance\nSituation: You are very busy and tired. You can work fewer hours, plan your time better, or set clear work-life boundaries. Which is best?\n\nFestivals\nSituation: You want to celebrate a festival with your family. You can cook at home, attend a public event, or visit relatives. Which is best?",
+  part3: "Travelling\nWhat are the benefits of travelling to new places?\nDo you think travelling abroad is better than travelling within your own country? Why or why not?\n\nAnimals\nDo you think keeping animals in zoos is acceptable? Why or why not?\nWhat can people and governments do to protect endangered animals?\n\nTrends\nWhy do trends become popular so quickly among young people?\nDo trends encourage creativity or make people too similar? Why?\n\nTechnology\nHow has technology changed the way people study and work?\nWhat problems may occur when people depend too much on technology?\n\nGames\nHow can games help children develop useful skills?\nShould parents control how much time their children spend playing video games? Why?\n\nFamily\nHow have family relationships changed compared with the past?\nWhat can family members do when they have different opinions or lifestyles?\n\nColours\nHow are colors used to influence people in advertising and shopping?\nDo you think colors can affect people’s behavior and emotions? Why?\n\nHealth\nWhy do some people find it difficult to maintain a healthy lifestyle?\nWhat can schools and workplaces do to help people stay healthy?\n\nEnvironment\nWhat are the most serious environmental problems in your area?\nWhat can individuals and local authorities do to protect the environment?\n\nDiy\nWhy are DIY activities becoming popular with many people?\nDo you think schools should teach students practical skills such as repairing and making things? Why?\n\nManners\nWhy are good manners important at school and in the workplace?\nDo you think smartphones and social media have changed people’s manners? Why or why not?\n\nCleanliness\nShould schools teach students more about cleanliness and personal hygiene? Why?\nWhat can local authorities do to keep public places cleaner?\n\nStress\nWhy do many young people experience more stress today than in the past?\nWhat should schools and workplaces do to help people manage stress?\n\nWork-Life Balance\nWhy is a good work-life balance important?\nDo you think technology improves work-life balance or makes it worse? Why?\n\nFestivals\nWhy are traditional festivals important to a country’s culture?\nDo you think festivals today are becoming too commercial? Why or why not?"
+};
+
+const quotes = [
+  "Every answer is a chance to show your progress.",
+  "Speak clearly, breathe deeply, and trust yourself.",
+  "Confidence grows every time you choose to speak.",
+  "Your ideas matter—share them with courage.",
+  "Mistakes are proof that you are learning.",
+  "One question at a time. You can do this!",
+  "Your voice is stronger than your fear.",
+  "Be proud of how far you have come."
+];
+
+function typeQuote(){
+  const el = document.getElementById('typedQuote');
+  const quote = quotes[Math.floor(Math.random()*quotes.length)];
+  el.textContent = "";
+  let i = 0;
+  const timer = setInterval(()=>{
+    el.textContent += quote.charAt(i++);
+    if(i >= quote.length) clearInterval(timer);
+  }, 38);
+}
+
+function goTo(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2400);
+}
+
+function loadSample(){
+  document.getElementById('part1Input').value=SAMPLE.part1;
+  document.getElementById('part2Input').value=SAMPLE.part2;
+  document.getElementById('part3Input').value=SAMPLE.part3;
+  saveLocal();
+  updateBankCounts();
+  showToast('Sample question bank loaded 💗');
+}
+
+function clearBox(id){
+  document.getElementById(id).value='';
+  saveLocal();
+  updateBankCounts();
+}
+
+function resetAll(){
+  if(!confirm('Reset all question banks and return to the welcome screen?')) return;
+  ['part1Input','part2Input','part3Input'].forEach(id=>document.getElementById(id).value='');
+  localStorage.removeItem('vstepSpeakingBank');
+  goTo('welcome'); typeQuote();
+  showToast('Everything has been reset.');
+}
+
+function normalizeLine(s){
+  return String(s||'')
+    .replace(/\u00a0/g,' ')
+    .replace(/^\s*(?:[-•*–—]|\(?\d+\)?[\.\):\-])\s*/,'')
+    .trim();
+}
+
+function cleanTopicName(s){
+  return normalizeLine(s)
+    .replace(/^(?:set|topic|bộ)\s*\d*\s*[:.\-–—]\s*/i,'')
+    .replace(/^let[’']s\s+talk\s+about\s+/i,'')
+    .replace(/[.:\-–—]\s*$/,'')
+    .trim();
+}
+
+function parseJSON(text){
+  try{
+    const data=JSON.parse(text);
+    if(Array.isArray(data)){
+      return mergeTopics(data.map((item,i)=>({
+        topic:String(item.topic||item.title||`Topic ${i+1}`).trim(),
+        questions:Array.isArray(item.questions)
+          ? item.questions.map(String)
+          : [String(item.question||item.situation||'')]
+      })));
+    }
+    if(data && typeof data==='object'){
+      return mergeTopics(Object.entries(data).map(([topic,val])=>({
+        topic,
+        questions:(Array.isArray(val)?val:[val]).map(String)
+      })));
+    }
+  }catch(e){}
+  return null;
+}
+
+function mergeTopics(items){
+  const merged=new Map();
+  items.forEach(item=>{
+    const topic=cleanTopicName(item.topic);
+    const questions=(item.questions||[])
+      .map(q=>normalizeLine(q).replace(/\s+/g,' ').trim())
+      .filter(Boolean);
+    if(!topic||!questions.length) return;
+    const key=topic.toLocaleLowerCase();
+    if(!merged.has(key)) merged.set(key,{topic,questions:[]});
+    questions.forEach(q=>{
+      if(!merged.get(key).questions.includes(q)){
+        merged.get(key).questions.push(q);
+      }
+    });
+  });
+  return [...merged.values()];
+}
+
+function isIgnoredHeading(line){
+  return /^(?:vstep speaking question bank|listening\s*-\s*speaking.*|speaking test\s*\d+|part\s*[123]\b.*|further questions.*|social interaction.*|solution discussion.*|list of .*|question bank studio.*|\d+)$/i.test(line.trim());
+}
+
+function headerFromLine(line){
+  const trimmed=line.trim();
+
+  let match=trimmed.match(/^(?:set|topic|bộ)\s*\d*\s*[:.\-–—]\s*(.+)$/i);
+  if(match) return cleanTopicName(match[1]);
+
+  match=trimmed.match(/^let[’']s\s+talk\s+about\s+(.+?)[.!]?$/i);
+  if(match) return cleanTopicName(match[1]);
+
+  match=trimmed.match(/^topic\s*:\s*(.+)$/i);
+  if(match) return cleanTopicName(match[1]);
+
+  return "";
+}
+
+function looksLikeQuestionStart(line){
+  const s=normalizeLine(line);
+  return /^(?:situation\b|do\b|does\b|did\b|is\b|are\b|am\b|was\b|were\b|what\b|where\b|when\b|who\b|whom\b|whose\b|why\b|how\b|have\b|has\b|had\b|can\b|could\b|should\b|would\b|will\b|which\b|tell\b|describe\b|your\b|you\b|a\b|an\b|the\b)/i.test(s);
+}
+
+function looksLikePlainTopic(line,nextLine){
+  const s=line.trim();
+  if(!s||isIgnoredHeading(s)||headerFromLine(s)) return false;
+  if(/[?]/.test(s)||/^situation\b/i.test(s)) return false;
+  if(/^\s*(?:[-•*–—]|\(?\d+\)?[\.\):\-])/.test(s)) return false;
+  if(s.length>70||s.split(/\s+/).length>8) return false;
+  return Boolean(nextLine) && (
+    looksLikeQuestionStart(nextLine) ||
+    /^\s*(?:[-•*–—]|\(?\d+\)?[\.\):\-])/.test(nextLine)
+  );
+}
+
+function parseBank(text){
+  text=String(text||'')
+    .replace(/\u00a0/g,' ')
+    .replace(/\r/g,'')
+    .replace(/\t+/g,' ')
+    .trim();
+
+  if(!text) return [];
+
+  const asJSON=parseJSON(text);
+  if(asJSON) return asJSON;
+
+  const rawLines=text.split('\n').map(line=>line.trim());
+  const lines=rawLines.filter((line,index)=>{
+    if(line) return true;
+    return index>0 && rawLines[index-1]!=='' && index<rawLines.length-1;
+  });
+
+  const items=[];
+  let current=null;
+
+  function startTopic(topic){
+    const cleaned=cleanTopicName(topic);
+    if(!cleaned) return;
+    if(current&&current.topic&&current.questions.length){
+      items.push(current);
+    }
+    current={topic:cleaned,questions:[]};
+  }
+
+  function addQuestion(line){
+    const cleaned=normalizeLine(line).replace(/\s+/g,' ').trim();
+    if(!cleaned) return;
+    if(!current){
+      current={topic:`Topic ${items.length+1}`,questions:[]};
+    }
+
+    const questions=current.questions;
+    const numbered=/^\s*(?:[-•*–—]|\(?\d+\)?[\.\):\-])/.test(line);
+    const begins=looksLikeQuestionStart(line);
+    const previous=questions.length?questions[questions.length-1]:"";
+
+    if(questions.length && !numbered && !begins && !/[?.!]$/.test(previous)){
+      questions[questions.length-1]=`${previous} ${cleaned}`.replace(/\s+/g,' ').trim();
+    }else{
+      questions.push(cleaned);
+    }
+  }
+
+  for(let i=0;i<lines.length;i++){
+    const line=lines[i];
+    if(!line||isIgnoredHeading(line)) continue;
+
+    const explicitHeader=headerFromLine(line);
+    if(explicitHeader){
+      startTopic(explicitHeader);
+      continue;
+    }
+
+    const nextNonEmpty=lines.slice(i+1).find(value=>value&&!isIgnoredHeading(value))||"";
+    if(looksLikePlainTopic(line,nextNonEmpty)){
+      startTopic(line);
+      continue;
+    }
+
+    if(!current && !looksLikeQuestionStart(line) &&
+       !/^\s*(?:[-•*–—]|\(?\d+\)?[\.\):\-])/.test(line)){
+      continue;
+    }
+
+    addQuestion(line);
+  }
+
+  if(current&&current.topic&&current.questions.length){
+    items.push(current);
+  }
+  return mergeTopics(items);
+}
+
+function randomItem(arr){return arr[Math.floor(Math.random()*arr.length)]}
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+
+let lastTestSignature = "";
+
+function randomIndex(length){
+  return Math.floor(Math.random()*length);
+}
+
+function pickTwoDifferent(arr){
+  const unique=mergeTopics(arr);
+  const firstIndex=randomIndex(unique.length);
+  let secondIndex=randomIndex(unique.length-1);
+  if(secondIndex>=firstIndex) secondIndex++;
+  return [unique[firstIndex],unique[secondIndex]];
+}
+
+function buildTestSelection(b1,b2,b3){
+  const [a1,a2]=pickTwoDifferent(b1);
+  const b=randomItem(b2);
+  const c=randomItem(b3);
+  return {a1,a2,b,c};
+}
+
+function testSignature(selection){
+  return [
+    selection.a1.topic.toLowerCase(),
+    selection.a2.topic.toLowerCase(),
+    selection.b.topic.toLowerCase(),
+    selection.c.topic.toLowerCase()
+  ].join("||");
+}
+
+function shuffleTest(){
+  const b1=parseBank(document.getElementById('part1Input').value);
+  const b2=parseBank(document.getElementById('part2Input').value);
+  const b3=parseBank(document.getElementById('part3Input').value);
+
+  updateBankCounts();
+
+  if(b1.length<2){
+    showToast(`Part 1: only ${b1.length} topic detected. Please add at least 2 topic headings.`);
+    return;
+  }
+  if(!b2.length){
+    showToast('Part 2: no complete topic set was detected.');
+    return;
+  }
+  if(!b3.length){
+    showToast('Part 3: no complete topic set was detected.');
+    return;
+  }
+
+  let selection=buildTestSelection(b1,b2,b3);
+  let attempts=0;
+  while(testSignature(selection)===lastTestSignature && attempts<30){
+    selection=buildTestSelection(b1,b2,b3);
+    attempts++;
+  }
+  lastTestSignature=testSignature(selection);
+
+  document.getElementById('r1TopicA').textContent=selection.a1.topic;
+  document.getElementById('r1TopicB').textContent=selection.a2.topic;
+  document.getElementById('r2Topic').textContent=selection.b.topic;
+  document.getElementById('r3Topic').textContent=selection.c.topic;
+
+  document.getElementById('r1QuestionsA').innerHTML=
+    selection.a1.questions.map(q=>`<li>${esc(q)}</li>`).join('');
+  document.getElementById('r1QuestionsB').innerHTML=
+    selection.a2.questions.map(q=>`<li>${esc(q)}</li>`).join('');
+  document.getElementById('r2Questions').innerHTML=
+    selection.b.questions.map(q=>`<p style="margin:${selection.b.questions.length>1?'0 0 10px':'0'}">${esc(q)}</p>`).join('');
+  document.getElementById('r3Questions').innerHTML=
+    selection.c.questions.map(q=>`<li>${esc(q)}</li>`).join('');
+
+  saveLocal();
+  goTo('resultPage');
+}
+
+async function handleFile(event,targetId){
+  const file=event.target.files[0];
+  if(!file) return;
+  const ext=file.name.split('.').pop().toLowerCase();
+  try{
+    let text='';
+    if(ext==='docx'){
+      if(typeof mammoth==='undefined') throw new Error('DOCX reader could not load. Please connect to the internet or use TXT/JSON.');
+      const buffer=await file.arrayBuffer();
+      const result=await mammoth.extractRawText({arrayBuffer:buffer});
+      text=result.value;
+    }else{
+      text=await file.text();
+    }
+    document.getElementById(targetId).value=text.trim();
+    saveLocal();
+    updateBankCounts();
+    showToast(`${file.name} uploaded successfully ✨`);
+  }catch(err){
+    showToast(err.message||'Could not read this file.');
+  }finally{
+    event.target.value='';
+  }
+}
+
+function setCount(id,count,minRequired){
+  const el=document.getElementById(id);
+  if(!el) return;
+  el.textContent=`${count} topic${count===1?'':'s'} detected`;
+  el.classList.remove('ok','error');
+  el.classList.add(count>=minRequired?'ok':'error');
+}
+
+function updateBankCounts(){
+  setCount('part1Count',parseBank(document.getElementById('part1Input').value).length,2);
+  setCount('part2Count',parseBank(document.getElementById('part2Input').value).length,1);
+  setCount('part3Count',parseBank(document.getElementById('part3Input').value).length,1);
+}
+
+function saveLocal(){
+  const data={
+    p1:document.getElementById('part1Input').value,
+    p2:document.getElementById('part2Input').value,
+    p3:document.getElementById('part3Input').value
+  };
+  localStorage.setItem('vstepSpeakingBank',JSON.stringify(data));
+}
+
+function restoreLocal(){
+  const raw=localStorage.getItem('vstepSpeakingBank');
+  if(!raw){loadSample();return}
+  try{
+    const d=JSON.parse(raw);
+    document.getElementById('part1Input').value=d.p1||'';
+    document.getElementById('part2Input').value=d.p2||'';
+    document.getElementById('part3Input').value=d.p3||'';
+  }catch(e){loadSample()}
+}
+
+['part1Input','part2Input','part3Input'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',()=>{
+    saveLocal();
+    updateBankCounts();
+  });
+});
+
+typeQuote();
+restoreLocal();
+updateBankCounts();
+</script>
+</body>
+</html>
